@@ -13,9 +13,10 @@ from pathlib import Path
 
 import pytest
 
-from src.outputs.fiestaui import validate_device_model
+from src.plugins.manifest import load_manifest
 
-MODELS = {m["id"]: m for m in json.loads((Path(__file__).resolve().parents[1] / "output" / "device-models.json").read_text())}
+PLUGIN_DIR = Path(__file__).resolve().parents[1]
+MODELS = {m["id"]: m for m in json.loads((PLUGIN_DIR / "output" / "device-models.json").read_text())}
 WHITE_BOARD_SWAP = {"board_color": {"white": {"69": "#1a1a1a", "70": "#ffffff"}}}
 
 
@@ -28,6 +29,8 @@ def test_vestaboard_declares_the_white_board_swap(model_id):
     assert "white" in appearance["options"]["board_color"]
 
 
-def test_every_model_validates_against_the_core_schema():
-    for model_id, model in MODELS.items():
-        assert validate_device_model(model, model_id) == [], model_id
+def test_the_manifest_loads_with_the_declaration():
+    """FiestaBoard validates the device models (the ``$ref``) when it loads the manifest."""
+    manifest, errors = load_manifest(PLUGIN_DIR / "manifest.json")
+    assert errors == []
+    assert manifest is not None
