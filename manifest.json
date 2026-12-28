@@ -1,7 +1,8 @@
 {
   "id": "vestaboard",
   "name": "Vestaboard",
-  "version": "1.5.0",
+  "version": "1.6.0",
+  "fiestaboard_version": ">=10.4.0",
   "description": "A Vestaboard Flagship, Note or Note array, over the Local API or the cloud.",
   "author": "FiestaBoard",
   "icon": "layout-grid",
